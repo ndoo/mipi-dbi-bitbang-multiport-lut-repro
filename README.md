@@ -76,6 +76,4 @@ and RAM cost is now constant (and slightly improved) regardless of K.
 
 ## Upstream PR
 
-This repro supports the fix proposed at
-https://github.com/zephyrproject-rtos/zephyr/pull/PENDING (draft; link
-updated once opened).
+https://github.com/zephyrproject-rtos/zephyr/pull/115161 (draft)
