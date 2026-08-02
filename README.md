@@ -29,9 +29,9 @@ west update
 west build -b mps2/an385 mipi-dbi-bitbang-multiport-lut-repro/app
 ```
 
-This builds against unmodified Zephyr `main` (confirmed at commit
-`ac620cbd62f8`, the `zephyr` project revision this was last checked
-against). To build the 2-port split devicetree instead:
+This builds against unmodified Zephyr `main` (`drivers/mipi_dbi/mipi_dbi_bitbang.c`
+confirmed unchanged from commit `ac620cbd62f8` through current `main` at
+`e201b84b04e4`). To build the 2-port split devicetree instead:
 
 ```shell
 west build -b mps2/an385 mipi-dbi-bitbang-multiport-lut-repro/app \
@@ -73,6 +73,17 @@ This confirms the core "no regression" claim: an instance's flash cost is
 exactly K x 1KB (K = the number of distinct GPIO controllers *that
 instance's* pins actually span), never padded to a build-wide worst case,
 and RAM cost is now constant (and slightly improved) regardless of K.
+
+## Test coverage
+
+Separately from the build-size numbers above, the PR also adds Twister
+coverage for this driver under `tests/drivers/mipi_dbi/api/` (previously
+only the RP2040 PIO driver was tested there) -- a single-port and a 2-port
+split scenario, both on `native_sim` rather than `mps2/an385`, since
+`native_sim` is the conventional target for driver-level Twister tests
+(`native_sim` doesn't have a real flash/RAM split, which is why the size
+numbers in this repo are still measured on `mps2/an385` instead). Both
+scenarios pass; see the PR for details.
 
 ## Upstream PR
 
