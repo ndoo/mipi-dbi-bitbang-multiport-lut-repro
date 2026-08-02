@@ -1,0 +1,23 @@
+# Copyright (c) 2026 Andrew Yong <me@ndoo.sg>
+# SPDX-License-Identifier: Apache-2.0
+
+manifest:
+  self:
+    path: mipi-dbi-bitbang-multiport-lut-repro
+
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+    - name: ndoo
+      url-base: https://github.com/ndoo
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: main
+      west-commands: scripts/west-commands.yml
+      import:
+        # mps2/an385 (Cortex-M3) only needs CMSIS core headers; no vendor
+        # HAL or RTOS-service modules are required to build this app.
+        name-allowlist:
+          - cmsis_6
